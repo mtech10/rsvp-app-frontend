@@ -125,7 +125,7 @@ const Topbar = () => {
 
   return (
     <>
-      <div className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-slate-100 bg-white/90 px-4 backdrop-blur-md">
+      <div className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-slate-100 bg-white/90 px-20 backdrop-blur-md">
         {/* Logo */}
         <Link
           to="/"
