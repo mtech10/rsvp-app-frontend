@@ -38,13 +38,17 @@ const Footer = () => {
             {footerLinks.map((action) => {
               const ActionIcon = action.icon;
               return (
-                <button
+                <a
                   key={action.id}
+                  href={action.to}
+                  target="_blank"
+                  rel="noreferrer"
                   title={action.name}
+                  aria-label={action.name}
                   className="hover:text-slate-900 transition-colors p-1 rounded-full hover:bg-slate-50 cursor-pointer"
                 >
                   <ActionIcon size={action.size} />
-                </button>
+                </a>
               );
             })}
           </div>

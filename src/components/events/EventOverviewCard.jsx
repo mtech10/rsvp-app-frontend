@@ -94,8 +94,8 @@ export default function EventOverviewCard({
 
       {/* Date */}
 
-      <div className="mt-8 flex items-center gap-5 overflow-hidden">
-        <div className="w-14 overflow-hidden rounded-xl border border-slate-200/80 bg-white text-center shadow-sm">
+      <div className="mt-8 grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-6 sm:gap-x-5 lg:grid-cols-[auto_minmax(0,0.7fr)_minmax(0,1fr)] lg:gap-x-8">
+        <div className="w-14 shrink-0 overflow-hidden rounded-xl border border-slate-200/80 bg-white text-center shadow-sm">
           <div className="bg-slate-100 py-1 border-b border-slate-200">
             <span className="block text-sm font-bold uppercase tracking-wider text-slate-500/90 leading-none">
               {date.month}
@@ -110,11 +110,11 @@ export default function EventOverviewCard({
         </div>
 
         {/* 2. Date */}
-        <div className="flex flex-col">
-          <h3 className="text-lg font-semibold text-slate-900">
+        <div className="min-w-0">
+          <h3 className="text-base font-semibold leading-6 text-slate-900 sm:text-lg">
             {date.weekday}, {date.month} {date.day}
           </h3>
-          <p className="mt-1 text-md text-slate-600">
+          <p className="mt-1 text-sm leading-6 text-slate-600 sm:text-base">
             {date.time} - {endDate.time}
           </p>
         </div>
@@ -127,13 +127,14 @@ export default function EventOverviewCard({
           target="_blank"
           rel="noopener noreferrer"
         >
-          <div className="flex gap-3 items-center border-l border-slate-200 pl-10">
-            <MapPin size={40} className="text-slate-500 shrink-0" />
-            <div className="flex flex-col">
-              <h3 className="text-lg font-semibold text-slate-900">
+          <div className="col-span-2 flex min-w-0 items-start gap-3 border-t border-slate-200 pt-6 lg:col-span-1 lg:border-t-0 lg:border-l lg:pl-8 lg:pt-0">
+            <MapPin size={32} className="shrink-0 text-slate-500 sm:hidden" />
+            <MapPin size={40} className="hidden shrink-0 text-slate-500 sm:block" />
+            <div className="min-w-0">
+              <h3 className="text-base font-semibold text-slate-900 sm:text-lg">
                 {event.venue}
               </h3>
-              <p className="mt-1 whitespace-pre-line leading-6 text-slate-600 text-sm">
+              <p className="mt-1 whitespace-pre-line text-sm leading-6 text-slate-600">
                 {event.address}
               </p>
             </div>
