@@ -3,11 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Eye, EyeOff } from "lucide-react";
 
 import AuthLayout from "../components/layouts/AuthLayout";
-import {
-  getCurrentUser,
-  login as loginService,
-  register as registerService,
-} from "../services/authService";
+import { register as registerService } from "../services/authService";
 import { useAuth } from "../context/AuthContext";
 import { motion } from "framer-motion";
 
@@ -37,22 +33,13 @@ export default function Register() {
       setLoading(true);
       setError("");
 
-      const registration = await registerService({
+      const { user } = await registerService({
         name,
         email,
         password,
       });
 
-      const { token } =
-        registration?.token ? registration : await loginService({ email, password });
-
-      if (!token) {
-        throw new Error("Account created, but automatic sign-in failed.");
-      }
-
-      const user = registration?.user || (await getCurrentUser(token));
-
-      login(user, token);
+      login(user);
       navigate("/events", { replace: true });
     } catch (error) {
       setError(error.message);
