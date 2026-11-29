@@ -499,7 +499,7 @@ export default function HomePage() {
       <section className="border-y border-slate-100 bg-slate-50/70">
         <div className="mx-auto max-w-7xl px-6 py-10 sm:px-8 lg:px-12">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-sm font-semibold uppercase tracking-wider text-indigo-500">
+            <p className="text-4xl font-semibold uppercase tracking-wider text-indigo-500">
               Everything in one place
             </p>
 

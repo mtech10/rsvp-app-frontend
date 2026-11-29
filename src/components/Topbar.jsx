@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, useLocation, useNavigate } from "react-router-dom";
 
-import { navLinks, utilityActions, logoConfig } from "../data";
+import { navLinks, utilityActions } from "../data";
 
 import SearchModal from "./SearchModal";
 import NotificationBell from "./notifications/NotificationBell";
@@ -9,6 +9,7 @@ import ProfileMenu from "./ProfileMenu";
 import { useAuth } from "../context/AuthContext";
 import { Menu, Plus, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
+import Brand from "./ui/Brand";
 
 const Topbar = () => {
   const [timeString, setTimeString] = useState(() => {
@@ -106,8 +107,6 @@ const Topbar = () => {
     };
   }, [isMobileMenuOpen]);
 
-  const LogoIcon = logoConfig.icon;
-
   const handleSignIn = () => {
     const returnTo = location.pathname + location.search + location.hash;
 
@@ -125,15 +124,9 @@ const Topbar = () => {
 
   return (
     <>
-      <div className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-slate-100 bg-white/90 px-20 backdrop-blur-md">
+      <div className="sticky top-0 z-50 flex h-16 items-center justify-between border-b border-slate-100 bg-white/90 px-4 backdrop-blur-md sm:px-6 lg:px-20">
         {/* Logo */}
-        <Link
-          to="/"
-          className="flex shrink-0 items-center text-slate-500 transition-colors hover:text-slate-900"
-          aria-label="Home"
-        >
-          <LogoIcon size={20} />
-        </Link>
+        <Brand />
 
         {/* Logged-in Navigation */}
         {user ? (

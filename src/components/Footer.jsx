@@ -1,20 +1,13 @@
-import React from "react";
-import { Link, NavLink } from "react-router-dom";
-import { navLinks, logoConfig, footerLinks } from "../data";
+import { NavLink } from "react-router-dom";
+import { navLinks, footerLinks } from "../data";
+import Brand from "./ui/Brand";
 
 const Footer = () => {
-  const LogoIcon = logoConfig.icon;
-
   return (
     <footer className="border-t border-slate-300 py-4 px-6 bg-white">
       <div className="mx-auto max-w-7xl flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-3 sm:gap-8">
-          <Link
-            to="/"
-            className="text-slate-500 hover:text-slate-900 transition-colors"
-          >
-            <LogoIcon size={20} />
-          </Link>
+          <Brand />
 
           <div className="flex flex-wrap items-center gap-4 text-sm font-medium sm:gap-6">
             {navLinks.map((link) => (
