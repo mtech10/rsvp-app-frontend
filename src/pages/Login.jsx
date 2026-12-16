@@ -44,8 +44,8 @@ export default function Login() {
 
   return (
     <AuthLayout
-      title="Welcome Back"
-      subtitle="Sign in to manage your events, track registrations and stay connected with the experiences that matter to you."
+      title="Simple RSVP tracking for your events"
+      subtitle="Create an event, share a link, and see who's coming."
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
@@ -123,7 +123,7 @@ export default function Login() {
             to="/register"
             className="font-semibold text-violet-700 hover:text-violet-900 hover:underline"
           >
-            Register
+            Create Account
           </Link>
         </p>
       </form>

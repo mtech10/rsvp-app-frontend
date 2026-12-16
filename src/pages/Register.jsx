@@ -51,11 +51,14 @@ export default function Register() {
   return (
     <AuthLayout
       title="Create an Account"
-      subtitle="Join RSVP and start creating events"
+      subtitle="Join SoulVents and start creating events"
     >
       <form onSubmit={handleSubmit} className="space-y-5">
         <div>
-          <label htmlFor="register-name" className="block mb-2 text-sm font-medium text-slate-700">
+          <label
+            htmlFor="register-name"
+            className="block mb-2 text-sm font-medium text-slate-700"
+          >
             Full Name
           </label>
 
@@ -70,7 +73,10 @@ export default function Register() {
         </div>
 
         <div>
-          <label htmlFor="register-email" className="block mb-2 text-sm font-medium text-slate-700">
+          <label
+            htmlFor="register-email"
+            className="block mb-2 text-sm font-medium text-slate-700"
+          >
             Email
           </label>
 
@@ -86,7 +92,10 @@ export default function Register() {
         </div>
 
         <div>
-          <label htmlFor="register-password" className="block mb-2 text-sm font-medium text-slate-700">
+          <label
+            htmlFor="register-password"
+            className="block mb-2 text-sm font-medium text-slate-700"
+          >
             Password
           </label>
 
@@ -114,7 +123,10 @@ export default function Register() {
         </div>
 
         <div>
-          <label htmlFor="register-confirm-password" className="block mb-2 text-sm font-medium text-slate-700">
+          <label
+            htmlFor="register-confirm-password"
+            className="block mb-2 text-sm font-medium text-slate-700"
+          >
             Confirm Password
           </label>
 
@@ -132,7 +144,9 @@ export default function Register() {
             <button
               type="button"
               onClick={() => setShowConfirmPassword((visible) => !visible)}
-              aria-label={showConfirmPassword ? "Hide password" : "Show password"}
+              aria-label={
+                showConfirmPassword ? "Hide password" : "Show password"
+              }
               aria-pressed={showConfirmPassword}
               className="absolute inset-y-0 right-0 flex w-12 items-center justify-center rounded-r-xl text-slate-500 transition hover:text-slate-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-inset"
             >
@@ -141,7 +155,14 @@ export default function Register() {
           </div>
         </div>
 
-        {error && <p role="alert" className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700">{error}</p>}
+        {error && (
+          <p
+            role="alert"
+            className="rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm text-red-700"
+          >
+            {error}
+          </p>
+        )}
 
         <motion.button
           whileHover={{
@@ -159,7 +180,10 @@ export default function Register() {
 
         <p className="text-center text-sm text-slate-600">
           Already have an account?{" "}
-          <Link to="/login" className="font-semibold text-violet-700 hover:text-violet-900 hover:underline">
+          <Link
+            to="/login"
+            className="font-semibold text-violet-700 hover:text-violet-900 hover:underline"
+          >
             Login
           </Link>
         </p>
